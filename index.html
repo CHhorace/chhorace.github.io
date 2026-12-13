@@ -37,7 +37,6 @@
             border-bottom: 2px solid #4a90d9;
         }
 
-        /* 运行天数样式 */
         .running-days {
             font-size: 13px;
             color: #888;
@@ -165,11 +164,8 @@
             🚀 博客已运行 <span id="daysCount">0</span> 天
         </div>
         <nav>
-            <a href="#" class="active">📝 全部文章</a>
-            <a href="#">💻 技术笔记</a>
-            <a href="#">🎮 游戏杂谈</a>
-            <a href="#">📷 生活随笔</a>
-            <a href="#">📂 关于我</a>
+            <a href="index.html" class="active">📝 全部文章</a>
+            <a href="guestbook.html">💬 留言墙</a>
         </nav>
     </aside>
 
@@ -205,11 +201,9 @@
 
     <script>
         function updateRunningDays() {
-            // 博客起始日期：2026年12月13日
             const startDate = new Date('2026-12-12T00:00:00');
             const now = new Date();
 
-            // 只按自然日计算，去掉时分秒影响
             const start = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
             const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
