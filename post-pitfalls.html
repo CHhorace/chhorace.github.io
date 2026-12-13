@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>搭建博客的那些坑</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f5; }
+        .sidebar { position: fixed; left: 0; top: 0; width: 260px; height: 100vh; background: #fff; border-right: 1px solid #e0e0e0; padding: 30px 20px; }
+        .sidebar h1 { font-size: 24px; color: #1a1a1a; margin-bottom: 40px; padding-bottom: 15px; border-bottom: 2px solid #4a90d9; }
+        .sidebar a { display: block; padding: 12px 15px; color: #555; text-decoration: none; border-radius: 8px; margin-bottom: 8px; }
+        .sidebar a:hover { background: #e8f0fe; color: #4a90d9; }
+        .main { margin-left: 260px; padding: 40px 50px; }
+        .article { background: #fff; border-radius: 12px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); max-width: 800px; }
+        .article h2 { font-size: 28px; color: #1a1a1a; margin-bottom: 10px; }
+        .article .meta { font-size: 13px; color: #999; margin-bottom: 30px; }
+        .article p { font-size: 16px; color: #444; line-height: 1.8; margin-bottom: 20px; }
+        .tag { display: inline-block; background: #e8f0fe; color: #4a90d9; font-size: 12px; padding: 4px 10px; border-radius: 20px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <h1>CHhorace</h1>
+        <a href="index.html">← 返回首页</a>
+    </aside>
+    <main class="main">
+        <div class="article">
+            <span class="tag">折腾</span>
+            <h2>搭建博客的那些坑</h2>
+            <div class="meta">2026-12-13 · 5 分钟阅读</div>
+            <p>搭这个博客的过程堪称一部血泪史 XoX </p>
+            <p>首先是 GitHub 抽风，"Something went wrong" 弹了N²次。后来发现是网络问题，换个时间段就好了。</p>
+            <p>然后是 Git Bash 里各种命令不认识，gh 结果 command not found，于是<del>气炸了</del></p>
+            <p>最后干脆网页端建仓库，直接 new file 写 HTML，反而最快。<del>当场仰天长啸天地阔（？</del></p>
+        </div>
+    </main>
+</body>
+</html>
