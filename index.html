@@ -17,7 +17,6 @@
             min-height: 100vh;
         }
 
-        /* 左侧栏 */
         .sidebar {
             position: fixed;
             left: 0;
@@ -58,7 +57,6 @@
             color: #fff;
         }
 
-        /* 主内容区 */
         .main {
             margin-left: 260px;
             padding: 40px 50px;
@@ -82,7 +80,6 @@
             font-size: 15px;
         }
 
-        /* 卡片网格 */
         .cards {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -132,7 +129,6 @@
             color: #999;
         }
 
-        /* 响应式 */
         @media (max-width: 768px) {
             .sidebar {
                 position: static;
@@ -148,7 +144,6 @@
 </head>
 <body>
 
-    <!-- 左侧栏 -->
     <aside class="sidebar">
         <h1>CHhorace</h1>
         <nav>
@@ -160,7 +155,6 @@
         </nav>
     </aside>
 
-    <!-- 主内容区 -->
     <main class="main">
         <div class="main-header">
             <h2>你好，欢迎来到我的博客 👋</h2>
@@ -168,32 +162,25 @@
         </div>
 
         <div class="cards">
-            <div class="card">
+            <div class="card" onclick="location.href='post-hello.html'">
                 <span class="tag">技术</span>
                 <h3>第一篇博客：Hello World</h3>
                 <p>这是我的第一篇博客文章，用纯 HTML + CSS 搭建，托管在 GitHub Pages 上。</p>
                 <div class="meta">2026-12-13 · 3 分钟阅读</div>
             </div>
 
-            <div class="card">
+            <div class="card" onclick="location.href='post-pitfalls.html'">
                 <span class="tag">折腾</span>
                 <h3>搭建博客的那些坑</h3>
                 <p>从 GitHub 抽风到 Git Bash 配置，记录搭建这个博客过程中踩过的各种坑。</p>
                 <div class="meta">2026-12-13 · 5 分钟阅读</div>
             </div>
 
-            <div class="card">
+            <div class="card" onclick="location.href='post-why.html'">
                 <span class="tag">随笔</span>
                 <h3>为什么我要写博客</h3>
                 <p>写博客不只是记录，更是一种思考方式。分享一下我为什么决定开始写。</p>
                 <div class="meta">2026-12-13 · 4 分钟阅读</div>
-            </div>
-
-            <div class="card">
-                <span class="tag">技术</span>
-                <h3>Supabase 初体验</h3>
-                <p>用 Supabase 给博客加个留言板，体验了一把这个绿色的 BaaS 平台。</p>
-                <div class="meta">2026-12-13 · 6 分钟阅读</div>
             </div>
         </div>
     </main>
