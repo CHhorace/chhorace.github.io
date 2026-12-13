@@ -2,14 +2,201 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHhorace 的博客</title>
     <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 50px auto; padding: 0 20px; }
-        h1 { color: #333; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+
+        /* 左侧栏 */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #e0e0e0;
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h1 {
+            font-size: 24px;
+            color: #1a1a1a;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4a90d9;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 12px 15px;
+            color: #555;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+
+        .sidebar nav a:hover {
+            background: #e8f0fe;
+            color: #4a90d9;
+        }
+
+        .sidebar nav a.active {
+            background: #4a90d9;
+            color: #fff;
+        }
+
+        /* 主内容区 */
+        .main {
+            margin-left: 260px;
+            padding: 40px 50px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #4a90d9 100%);
+        }
+
+        .main-header {
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .main-header h2 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .main-header p {
+            opacity: 0.85;
+            margin-top: 8px;
+            font-size: 15px;
+        }
+
+        /* 卡片网格 */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .card .tag {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #4a90d9;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card .meta {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
     </style>
 </head>
 <body>
-    <h1>Hello World 🎉</h1>
-    <p>这是 CHhorace 的博客，正在建设中...</p>
+
+    <!-- 左侧栏 -->
+    <aside class="sidebar">
+        <h1>CHhorace</h1>
+        <nav>
+            <a href="#" class="active">📝 全部文章</a>
+            <a href="#">💻 技术笔记</a>
+            <a href="#">🎮 游戏杂谈</a>
+            <a href="#">📷 生活随笔</a>
+            <a href="#">📂 关于我</a>
+        </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+        <div class="main-header">
+            <h2>你好，欢迎来到我的博客 👋</h2>
+            <p>这里记录着我的思考、折腾和日常</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <span class="tag">技术</span>
+                <h3>第一篇博客：Hello World</h3>
+                <p>这是我的第一篇博客文章，用纯 HTML + CSS 搭建，托管在 GitHub Pages 上。</p>
+                <div class="meta">2026-12-13 · 3 分钟阅读</div>
+            </div>
+
+            <div class="card">
+                <span class="tag">折腾</span>
+                <h3>搭建博客的那些坑</h3>
+                <p>从 GitHub 抽风到 Git Bash 配置，记录搭建这个博客过程中踩过的各种坑。</p>
+                <div class="meta">2026-12-13 · 5 分钟阅读</div>
+            </div>
+
+            <div class="card">
+                <span class="tag">随笔</span>
+                <h3>为什么我要写博客</h3>
+                <p>写博客不只是记录，更是一种思考方式。分享一下我为什么决定开始写。</p>
+                <div class="meta">2026-12-13 · 4 分钟阅读</div>
+            </div>
+
+            <div class="card">
+                <span class="tag">技术</span>
+                <h3>Supabase 初体验</h3>
+                <p>用 Supabase 给博客加个留言板，体验了一把这个绿色的 BaaS 平台。</p>
+                <div class="meta">2026-12-13 · 6 分钟阅读</div>
+            </div>
+        </div>
+    </main>
+
 </body>
 </html>
