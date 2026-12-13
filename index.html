@@ -32,9 +32,24 @@
         .sidebar h1 {
             font-size: 24px;
             color: #1a1a1a;
-            margin-bottom: 40px;
+            margin-bottom: 12px;
             padding-bottom: 15px;
             border-bottom: 2px solid #4a90d9;
+        }
+
+        /* 运行天数样式 */
+        .running-days {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 25px;
+            padding: 8px 12px;
+            background: #e8f0fe;
+            border-radius: 8px;
+        }
+
+        .running-days span {
+            color: #4a90d9;
+            font-weight: 600;
         }
 
         .sidebar nav a {
@@ -146,6 +161,9 @@
 
     <aside class="sidebar">
         <h1>CHhorace</h1>
+        <div class="running-days">
+            🚀 博客已运行 <span id="daysCount">0</span> 天
+        </div>
         <nav>
             <a href="#" class="active">📝 全部文章</a>
             <a href="#">💻 技术笔记</a>
@@ -184,6 +202,25 @@
             </div>
         </div>
     </main>
+
+    <script>
+        function updateRunningDays() {
+            // 博客起始日期：2026年12月13日
+            const startDate = new Date('2026-12-12T00:00:00');
+            const now = new Date();
+
+            // 只按自然日计算，去掉时分秒影响
+            const start = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+            const diffMs = today - start;
+            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+            document.getElementById('daysCount').textContent = diffDays >= 0 ? diffDays : 0;
+        }
+
+        updateRunningDays();
+    </script>
 
 </body>
 </html>
