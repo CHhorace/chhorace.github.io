@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言墙 · CHhorace</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0; top: 0;
+            width: 260px;
+            height: 100vh;
+            background: #fff;
+            border-right: 1px solid #e0e0e0;
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h1 {
+            font-size: 24px;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4a90d9;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 12px 15px;
+            color: #555;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+
+        .sidebar nav a:hover { background: #e8f0fe; color: #4a90d9; }
+        .sidebar nav a.active { background: #4a90d9; color: #fff; }
+
+        .main {
+            margin-left: 260px;
+            padding: 40px 50px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #4a90d9 100%);
+        }
+
+        .main-header {
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .main-header h2 { font-size: 28px; font-weight: 600; }
+        .main-header p { opacity: 0.85; margin-top: 8px; font-size: 15px; }
+
+        .compose-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+            max-width: 720px;
+        }
+
+        .compose-card input,
+        .compose-card textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dcdfe6;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: border 0.2s;
+        }
+
+        .compose-card input:focus,
+        .compose-card textarea:focus {
+            outline: none;
+            border-color: #4a90d9;
+        }
+
+        .compose-card textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .compose-card button {
+            background: #4a90d9;
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .compose-card button:hover { background: #3a7bc8; }
+        .compose-card button:disabled { background: #a8c8e8; cursor: not-allowed; }
+
+        .messages {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 720px;
+        }
+
+        .msg-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .msg-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #4a90d9;
+        }
+
+        .msg-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .msg-content {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .empty-tip {
+            color: #fff;
+            opacity: 0.8;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { position: static; width: 100%; height: auto; }
+            .main { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h1>CHhorace</h1>
+        <nav>
+            <a href="index.html">📝 全部文章</a>
+            <a href="guestbook.html" class="active">💬 留言墙</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <div class="main-header">
+            <h2>留言墙 💬</h2>
+            <p>路过的朋友，留个言吧～</p>
+        </div>
+
+        <div class="compose-card">
+            <input type="text" id="nameInput" placeholder="你的名字（不填就是匿名）" maxlength="20">
+            <textarea id="contentInput" placeholder="想说点什么..."></textarea>
+            <button id="sendBtn" onclick="submitMsg()">发表留言</button>
+        </div>
+
+        <div class="messages" id="msgList">
+            <div class="empty-tip">加载中...</div>
+        </div>
+    </main>
+
+    <script>
+        const SUPABASE_URL = 'https://fyzlozmlskzqhrugiyys.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_zgSLqdresbx7Y_MrD6JC4w_8JmOZcRx';
+
+        const HEADERS = {
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY,
+            'Content-Type': 'application/json'
+        };
+
+        async function loadMessages() {
+            const list = document.getElementById('msgList');
+            try {
+                const res = await fetch(
+                    `${SUPABASE_URL}/rest/v1/messages?select=*&order=created_at.desc`,
+                    { headers: HEADERS }
+                );
+                const data = await res.json();
+
+                if (!data.length) {
+                    list.innerHTML = '<div class="empty-tip">还没有留言，来当第一个吧 🎉</div>';
+                    return;
+                }
+
+                list.innerHTML = data.map(m => `
+                    <div class="msg-card">
+                        <div class="msg-head">
+                            <span class="msg-name">${escapeHtml(m.name || '匿名')}</span>
+                            <span class="msg-time">${formatTime(m.created_at)}</span>
+                        </div>
+                        <div class="msg-content">${escapeHtml(m.content)}</div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                list.innerHTML = '<div class="empty-tip">加载失败，稍后再试试 😢</div>';
+                console.error(err);
+            }
+        }
+
+        async function submitMsg() {
+            const name = document.getElementById('nameInput').value.trim();
+            const content = document.getElementById('contentInput').value.trim();
+
+            if (!content) {
+                alert('留言内容不能为空哦～');
+                return;
+            }
+
+            const btn = document.getElementById('sendBtn');
+            btn.disabled = true;
+            btn.textContent = '发送中...';
+
+            try {
+                const res = await fetch(`${SUPABASE_URL}/rest/v1/messages`, {
+                    method: 'POST',
+                    headers: HEADERS,
+                    body: JSON.stringify({ name: name || '匿名', content })
+                });
+
+                if (!res.ok) throw new Error('发送失败');
+
+                document.getElementById('nameInput').value = '';
+                document.getElementById('contentInput').value = '';
+                await loadMessages();
+            } catch (err) {
+                alert('发送失败了，稍后再试一下 😢');
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '发表留言';
+            }
+        }
+
+        function formatTime(t) {
+            const d = new Date(t);
+            return d.getFullYear() + '-' +
+                String(d.getMonth() + 1).padStart(2, '0') + '-' +
+                String(d.getDate()).padStart(2, '0') + ' ' +
+                String(d.getHours()).padStart(2, '0') + ':' +
+                String(d.getMinutes()).padStart(2, '0');
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        loadMessages();
+    </script>
+
+</body>
+</html>
